@@ -121,5 +121,53 @@ export const caseStudies: CaseStudy[] = [
       "Identified a defence use case (soldiers in extreme conditions) and a civilian use case (remote patient monitoring) from one design.",
     ],
     technologies: ["Wearable Sensors", "Embedded Systems", "Remote Telemetry", "Biometric Monitoring"]
+  },
+  {
+    slug: "ezio-mobile-sdk-security",
+    title: "Securing the Ezio Mobile SDK for OATH OTP",
+    category: "Mobile Security",
+    summary: "Security architecture for a mobile SDK that embeds OATH one-time-password authentication in third-party banking and enterprise apps.",
+    year: "Thales, 2017 – Present",
+    problem: "An OTP authenticator embedded in a third-party app runs on handsets the issuer does not control. Credentials on that device are only as safe as the SDK's storage, its API, and the app that calls it.",
+    constraints: [
+      "The SDK is consumed by many independent app teams, so its defaults must be safe even when integrators do not read the documentation.",
+      "It must run across Android, iOS, and Windows with platform-specific secure storage.",
+      "Backward compatibility with deployed apps limits how much the API can change."
+    ],
+    approach: [
+      "Designed token provisioning so credentials are bound to the app and stored through the platform's secure storage rather than in plain app data.",
+      "Hardened the public API around common integration mistakes, with secure defaults over optional settings.",
+      "Ran security reviews and threat modelling across the SDK life cycle, feeding findings back into the design.",
+      "Integrated runtime protections into the SDK so that each integrating app does not have to build its own."
+    ],
+    outcome: [
+      "Shipped as an SDK that third-party apps integrate, so the security controls are built into the component rather than left to each integrating app.",
+      "Carried the security review and threat-modelling work through the SDK's life cycle."
+    ],
+    technologies: ["OATH OTP (HOTP/TOTP)", "Mobile SDK Design", "Android", "iOS", "Windows", "OWASP MASVS", "Threat Modelling"]
+  },
+  {
+    slug: "knox-firmware-upgrade-security",
+    title: "Firmware Upgrade Security on Samsung Knox Devices",
+    category: "Mobile Security",
+    summary: "Keeping a device trustworthy across over-the-air firmware updates, from delivery through verification to post-update validation.",
+    year: "Samsung Research, 2011 – 2017",
+    problem: "A device that accepts firmware updates over the air must be sure each image is genuine, current, and safe to install. A single weak check lets an attacker replace trusted firmware with a vulnerable or malicious one.",
+    constraints: [
+      "Updates travel over unreliable networks, so checks must fail safely and allow recovery.",
+      "Downgrade and rollback must be blocked without stranding devices that need a legitimate older image.",
+      "Enterprise customers need policy control over update timing, which must not weaken integrity."
+    ],
+    approach: [
+      "Worked on the FOTA / OTA delivery and install path, where image integrity is checked before a device applies an update.",
+      "Verified image signing and integrity before installation, so an unsigned or tampered image is refused.",
+      "Enforced rollback and downgrade protection, so an older vulnerable image cannot replace a newer one.",
+      "Added post-update validation to confirm the device is in the expected state after an update completes."
+    ],
+    outcome: [
+      "Contributed to the firmware update path on Samsung devices, covering delivery, verification, and rollback protection.",
+      "Built security review and test tooling used in the update work."
+    ],
+    technologies: ["Android", "Samsung Knox", "FOTA / OTA", "Image Signing", "Rollback Protection", "Remote Attestation"]
   }
 ];

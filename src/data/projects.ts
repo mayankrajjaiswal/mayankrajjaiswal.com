@@ -90,6 +90,24 @@ export const projects: Project[] = [
     caseStudySlug: "zerotouch-covid-devices"
   },
   {
+    id: "ezio-mobile-sdk",
+    title: "Ezio Mobile SDK (OATH OTP)",
+    category: "Mobile Security",
+    status: "Case Study",
+    description: "Security architecture for a mobile SDK that embeds OATH one-time-password authentication in third-party banking and enterprise apps, covering token provisioning, secure defaults, and runtime protections.",
+    technologies: ["OATH OTP", "Android", "iOS", "Windows", "RASP"],
+    caseStudySlug: "ezio-mobile-sdk-security"
+  },
+  {
+    id: "knox-firmware-security",
+    title: "Firmware Upgrade Security (Samsung Knox)",
+    category: "Mobile Security",
+    status: "Case Study",
+    description: "Firmware update integrity on Samsung devices: delivery and install path, image verification, rollback protection, and post-update validation.",
+    technologies: ["Samsung Knox", "FOTA / OTA", "Image Signing", "Rollback Protection"],
+    caseStudySlug: "knox-firmware-upgrade-security"
+  },
+  {
     id: "ioc-theft-detection",
     title: "Fuel Theft Detection System",
     category: "IoT & Logistics",

@@ -1,0 +1,69 @@
+---
+// src/components/sections/MobileSecurity.astro
+import { mobileSecurityAreas, defenceLayers } from '../../data/mobile-security';
+---
+
+<section id="mobile-security" class="py-16 sm:py-24 md:py-32 bg-white dark:bg-slate-900 border-t border-slate-200/80 dark:border-slate-800/80 relative overflow-hidden">
+  <div class="max-w-7xl mx-auto px-6">
+
+    <div class="max-w-3xl mb-16">
+      <h2 class="text-3xl md:text-4xl font-bold tracking-tight text-slate-900 dark:text-slate-50 mb-4">
+        Mobile Security
+      </h2>
+      <p class="text-lg text-slate-600 dark:text-slate-400 leading-relaxed">
+        Securing code that runs on devices the organisation does not control: platform security on Samsung Knox, firmware update integrity, and the mobile SDKs and runtime protections that Thales ships to banks and enterprises.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-16">
+      {mobileSecurityAreas.map(area => (
+        <article class="bg-gradient-to-br from-white to-slate-50/50 dark:from-slate-900 dark:to-slate-950/20 rounded-2xl p-8 border border-slate-200/80 dark:border-slate-800/80 shadow-sm flex flex-col">
+          <p class="text-xs font-bold uppercase tracking-widest text-blue-600 dark:text-blue-400 mb-2">
+            {area.company} · {area.years}
+          </p>
+          <h3 class="text-xl font-bold text-slate-900 dark:text-slate-50 mb-3">
+            {area.title}
+          </h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-5">
+            {area.summary}
+          </p>
+          <ul class="space-y-2.5 mb-6 flex-grow">
+            {area.points.map(point => (
+              <li class="flex items-start gap-3 text-sm text-slate-600 dark:text-slate-300">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="mt-0.5 text-blue-500 shrink-0" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span class="leading-relaxed">{point}</span>
+              </li>
+            ))}
+          </ul>
+          {area.platforms && (
+            <div class="flex flex-wrap gap-2 mb-4">
+              {area.platforms.map(p => (
+                <span class="px-2.5 py-1 text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 rounded">{p}</span>
+              ))}
+            </div>
+          )}
+          {area.caseStudySlug && (
+            <a href={`/projects/${area.caseStudySlug}/`} class="inline-flex items-center min-h-[24px] py-1 text-sm font-semibold text-blue-600 dark:text-blue-400 hover:underline">
+              Read the case study
+            </a>
+          )}
+        </article>
+      ))}
+    </div>
+
+    <!-- Defence in depth: a mobile app is never protected by one control alone -->
+    <div class="bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800/80 rounded-3xl p-8">
+      <h3 class="text-lg font-bold text-slate-900 dark:text-slate-50 mb-2">How the layers fit together</h3>
+      <p class="text-sm text-slate-600 dark:text-slate-400 mb-6">Each layer assumes the one outside it can fail. No single control is treated as sufficient.</p>
+      <ol class="grid grid-cols-1 md:grid-cols-5 gap-4">
+        {defenceLayers.map((layer, i) => (
+          <li class="flex flex-col gap-2 p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800/80">
+            <span class="text-xs font-bold text-blue-600 dark:text-blue-400">Layer {i + 1}</span>
+            <span class="text-sm text-slate-700 dark:text-slate-300 leading-snug">{layer}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
+
+  </div>
+</section>

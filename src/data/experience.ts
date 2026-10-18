@@ -49,7 +49,8 @@ export const experiences: Experience[] = [
       "Enabled containerized cloud-native deployments of high-availability <strong>security engines</strong>.",
       "Led technical architecture discussions and alignment across multi-national engineering teams.",
       "Mentored senior engineers and planned critical product roadmap security requirements.",
-      "Contributed to early readiness preparations for the European Union's <strong>Cyber Resilience Act</strong>."
+      "Contributed to early readiness preparations for the European Union's <strong>Cyber Resilience Act</strong>.",
+      "Built the <strong>mobile SDK security</strong> for OATH OTP authentication, covering token provisioning, secure defaults, and <strong>RASP</strong> protections."
     ],
     products: [
       "Enrollment & Provisioning Server (EPS)",
@@ -76,6 +77,8 @@ export const experiences: Experience[] = [
       "Secure Binary Distribution",
       "Deployment Automation",
       "Secure Firmware Platforms",
+      "Firmware Upgrade Security",
+      "Knox Platform Security",
       "Web Browser Engine Security",
       "Cloud Infrastructure Services",
       "Automated Testing Platforms",

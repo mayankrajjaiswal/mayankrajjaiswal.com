@@ -25,15 +25,19 @@ export const CASE_STUDY_SLUGS = [
   'digital-signage-platform',
   'zerotouch-covid-devices',
   'health-monitoring-tshirt',
+  'ezio-mobile-sdk-security',
+  'knox-firmware-upgrade-security',
 ] as const;
 
 /** Blog post slugs, mirroring src/content/blog/*.mdx. */
 export const BLOG_SLUGS = [
+  'firmware-upgrade-trust-on-android',
   'future-of-iam-and-ai',
   'hardening-mobile-payments-tokenization-knox',
   'passwordless-fido2-passkeys',
   'pkcs11-hsm-envelope-encryption-architecture',
   'post-quantum-cryptography-pki-migration',
+  'rasp-for-mobile-sdks',
   'securing-ai-pipelines-threat-modeling',
   'zero-trust-multi-cloud-architecture',
 ] as const;

@@ -13,6 +13,7 @@ The landing page is a continuous scroll experience, with separate routes for the
 4. **Professional Experience:** Interactive, vertical timeline of roles (Thales, Samsung).
 5. **Featured Projects:** Grid of detailed case-study cards.
 6. **Research & Publications:** Deep expertise areas and highlighted papers/books.
+6a. **Mobile Security:** Samsung Knox platform, firmware upgrade security, Thales Ezio/OATH mobile SDK security, and RASP. Cards link to the two mobile case studies.
 7. **Interactive Security Sandbox:** Client-side FIDO2/WebAuthn and OAuth 2.0 walkthroughs with an animated entity diagram and live terminal log.
 8. **Speaking & Community:** Engagement highlights, mentorship impact.
 9. **Certifications & Education:** Credentials establishing formal authority.

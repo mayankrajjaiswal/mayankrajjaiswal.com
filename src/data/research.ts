@@ -14,7 +14,12 @@ export const researchTopics = [
   "Post Quantum Cryptography",
   "Secure Enterprise Architecture",
   "Cyber Resilience",
-  "Digital Identity"
+  "Digital Identity",
+  "Mobile Security",
+  "RASP",
+  "Mobile SDK Security",
+  "Firmware Integrity",
+  "Android Platform Security"
 ];
 
 export const futureResearch = [

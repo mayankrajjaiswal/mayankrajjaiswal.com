@@ -35,7 +35,10 @@ Equipped with an advanced manual dark/light toggle in the header. To prevent Fla
 ### **3. Intersection Scroll Highlighting**
 The sticky header features a smart `IntersectionObserver` scroll listener. As you scroll down the page, the corresponding desktop menu item is dynamically highlighted in real-time, mapping active coordinates precisely.
 
-### **4. Interactive Security Sandbox**
+### **4. Mobile Security**
+Platform security work on Samsung Knox, firmware upgrade integrity, and the Thales Ezio/OATH mobile SDK, with a layered view of RASP. Source: `src/data/mobile-security.ts`, `src/components/sections/MobileSecurity.astro`.
+
+### **5. Interactive Security Sandbox**
 `src/components/sections/SecuritySimulator.astro` renders two client-side
 walkthroughs — a WebAuthn/FIDO2 passkey registration-and-assertion flow and an
 OAuth 2.0 authorization-code grant — with an animated entity diagram and a live

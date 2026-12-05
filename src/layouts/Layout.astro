@@ -98,12 +98,12 @@ const getArticleAbout = (tagsArray: string[] = []) => {
 const personSchema = {
   "@context": "https://schema.org/",
   "@type": "Person",
-  "@id": "https://mayankrajjaiswal.com/#person",
+  "@id": "https://www.mjaiswal.com/#person",
   "name": "Mayank Raj Jaiswal",
-  "url": "https://mayankrajjaiswal.com/",
+  "url": "https://www.mjaiswal.com/",
   // 2x portrait crop: schema.org consumers prefer a larger, correctly-framed
   // image than the 3:2 original, which crops awkwardly in square/portrait cards.
-  "image": "https://mayankrajjaiswal.com/images/mayank-portrait-896.jpg",
+  "image": "https://www.mjaiswal.com/images/mayank-portrait-896.jpg",
   "jobTitle": "Enterprise Security Architect",
   "description": "Enterprise Security Architect specializing in Identity & Access Management, Cybersecurity, Artificial Intelligence, Cloud Security, and Enterprise Software Architecture.",
   "worksFor": {
@@ -195,7 +195,7 @@ const bookSchema = {
   "@context": "https://schema.org",
   "@type": "Book",
   "name": "Implementing Enterprise Cybersecurity with Open-Source Software and Standard Architecture",
-  "author": { "@id": "https://mayankrajjaiswal.com/#person" },
+  "author": { "@id": "https://www.mjaiswal.com/#person" },
   "publisher": {
     "@type": "Organization",
     "name": "River Publishers",
@@ -213,7 +213,7 @@ const bookSchema = {
 const scholarlyArticleSchema = {
   "@context": "https://schema.org",
   "@type": "ScholarlyArticle",
-  "author": { "@id": "https://mayankrajjaiswal.com/#person" },
+  "author": { "@id": "https://www.mjaiswal.com/#person" },
   "publisher": { "@type": "Organization", "name": "IEEE" },
   "url": "https://ieeexplore.ieee.org/document/9514776",
   "sameAs": "https://ieeexplore.ieee.org/document/9514776"
@@ -237,7 +237,7 @@ const articleJsonLd = ogType === 'article' ? {
   "author": {
     "@type": "Person",
     "name": "Mayank Raj Jaiswal",
-    "url": "https://mayankrajjaiswal.com/"
+    "url": "https://www.mjaiswal.com/"
   },
   "publisher": {
     "@type": "Organization",

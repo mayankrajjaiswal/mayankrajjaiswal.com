@@ -30,7 +30,7 @@ const blogLastmod = readBlogLastmod();
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://mayankrajjaiswal.com',
+  site: 'https://www.mjaiswal.com',
   // GitHub Pages serves directory-style URLs and 301-redirects /blog/foo to
   // /blog/foo/. Declaring 'always' makes Astro's generated URLs (sitemap, RSS,
   // canonicals) match what the host actually serves, so internal links resolve
@@ -39,7 +39,7 @@ export default defineConfig({
   integrations: [
     tailwind(),
     sitemap({
-      filter: (page) => page !== 'https://mayankrajjaiswal.com/404/' && page !== 'https://mayankrajjaiswal.com/404',
+      filter: (page) => page !== 'https://www.mjaiswal.com/404/' && page !== 'https://www.mjaiswal.com/404',
       // Attaches <lastmod> to blog post URLs from their own frontmatter, which
       // helps crawlers prioritize recrawling. Other routes are left without
       // one rather than guessing a build-time date that doesn't reflect real

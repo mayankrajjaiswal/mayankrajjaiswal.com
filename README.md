@@ -38,7 +38,7 @@ The official personal site of **Mayank Raj Jaiswal**, Enterprise Security Archit
 | Image tooling | `sharp` (dev-only, used by `scripts/generate-images.mjs`) | 0.35.x |
 | Testing | Playwright + `@axe-core/playwright` across Chromium, Firefox, WebKit | 1.61.1 |
 | Runtime | Node 24 (CI pins 24; local v24.15.0) | — |
-| Host | GitHub Pages, custom domain `mayankrajjaiswal.com` (DNS at GoDaddy) | — |
+| Host | GitHub Pages, custom domain `www.mjaiswal.com` (DNS at GoDaddy; the old `mayankrajjaiswal.com` redirects to it at the registrar) | — |
 
 The site has **no client-side framework**. Astro ships no framework runtime, and the test suite asserts zero external script bundles on load. Interactivity (theme toggle, drawer, scroll-spy, security simulator, contact form feedback) is small inline `<script is:inline>` blocks.
 
@@ -243,9 +243,9 @@ CI runs **Chromium only** for speed. Run all three engines locally before pushin
 
 1. Point DNS `A` records for the apex at GitHub's addresses: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`.
 2. Add a `CNAME` for `www` pointing to `mayankrajjaiswal.github.io`.
-3. In the repository's **Settings → Pages**, save `mayankrajjaiswal.com` as the custom domain and enable **Enforce HTTPS**.
+3. In the repository's **Settings → Pages**, save `www.mjaiswal.com` as the custom domain and enable **Enforce HTTPS**.
 
-`astro.config.mjs` sets `site: 'https://mayankrajjaiswal.com'` and `trailingSlash: 'always'`. GitHub Pages 301-redirects `/blog/foo` to `/blog/foo/`, so every internal link and every canonical needs the trailing slash.
+`astro.config.mjs` sets `site: 'https://www.mjaiswal.com'` and `trailingSlash: 'always'`. GitHub Pages 301-redirects `/blog/foo` to `/blog/foo/`, so every internal link and every canonical needs the trailing slash.
 
 ---
 

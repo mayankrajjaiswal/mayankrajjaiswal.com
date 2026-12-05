@@ -200,7 +200,7 @@ The site is served by **GitHub Pages**, with DNS managed at **GoDaddy**.
    - `185.199.110.153`
    - `185.199.111.153`
 2. Add a CNAME for `www` pointing to `mayankrajjaiswal.github.io`.
-3. In the repository's **Settings → Pages**, confirm the custom domain is `mayankrajjaiswal.com` and **Enforce HTTPS** is checked. This is the only available substitute for an HSTS header on this host.
+3. In the repository's **Settings → Pages**, confirm the custom domain is `www.mjaiswal.com` and **Enforce HTTPS** is checked. This is the only available substitute for an HSTS header on this host.
 
 ### 3.2 The pipeline
 
@@ -213,7 +213,7 @@ Pushes to `main` run `.github/workflows/deploy.yml`:
 ### 3.3 Confirming what the live site sends
 
 ```bash
-curl -sSI https://mayankrajjaiswal.com/ | grep -i -E 'server|content-security|strict-transport'
+curl -sSI https://www.mjaiswal.com/ | grep -i -E 'server|content-security|strict-transport'
 ```
 
 Expect `Server: GitHub.com` and **no** `Strict-Transport-Security` header. The CSP is delivered in the document through `<meta http-equiv>`, not as a response header, so it will not appear in `curl` output.

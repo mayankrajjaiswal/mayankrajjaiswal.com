@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Working notes for `mayankrajjaiswal.com`: an Astro 5 + Tailwind 3 static site deployed to GitHub Pages, with a Playwright suite that gates every deploy. Read `DESIGN_SYSTEM.md` §10–11 before touching UI, and `README.md` for the product-level picture.
+Working notes for `www.mjaiswal.com`: an Astro 5 + Tailwind 3 static site deployed to GitHub Pages, with a Playwright suite that gates every deploy. Read `DESIGN_SYSTEM.md` §10–11 before touching UI, and `README.md` for the product-level picture.
 
 Counts quoted in these notes go stale. Re-derive them with `npx playwright test --list` rather than trusting a number written here.
 

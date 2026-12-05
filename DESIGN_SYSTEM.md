@@ -24,12 +24,13 @@ Source of truth: `src/pages/index.astro`.
 | 7 | Security Simulator | `SecuritySimulator.astro` (`#simulator`) | Client-side FIDO2/WebAuthn and OAuth 2.0 walkthroughs |
 | 8 | Recent Writing | `RecentWriting.astro` | Latest posts from the blog collection |
 | 9 | Speaking | `Speaking.astro` | Engagements; links to a press kit that is not yet published |
-| 10 | Media | `Media.astro` | Media and press appearances |
-| 11 | Recognition | `Recognition.astro` | Advisory roles and recognition |
-| 12 | Recommendations | `Testimonials.astro` | Renders only when `testimonials.ts` is non-empty |
-| 13 | Certifications | `Certifications.astro` | Credentials and education |
-| 14 | Timeline | `Timeline.astro` | Career journey |
-| 15 | Contact | `Contact.astro` (`#contact`) | Web3Forms contact form plus direct contact links |
+| 10 | Gallery | `GalleryPreview.astro` (`#gallery`) | Eight featured photos in a 2-column (mobile) / 4-column grid; links to `/gallery/` |
+| 11 | Media | `Media.astro` | Media and press appearances |
+| 12 | Recognition | `Recognition.astro` | Advisory roles and recognition |
+| 13 | Recommendations | `Testimonials.astro` | Renders only when `testimonials.ts` is non-empty |
+| 14 | Certifications | `Certifications.astro` | Credentials and education |
+| 15 | Timeline | `Timeline.astro` | Career journey |
+| 16 | Contact | `Contact.astro` (`#contact`) | Web3Forms contact form plus direct contact links |
 
 The footer (`Footer.astro`) is rendered after the sections.
 
@@ -38,7 +39,7 @@ The footer (`Footer.astro`) is rendered after the sections.
 Source of truth: `src/components/layout/Header.astro`.
 
 - Logo (name) linking to `/`
-- Desktop nav: About, Experience, Projects, Research, Mobile, Blog, Contact
+- Desktop nav: About, Experience, Projects, Research, Mobile, Blog, Gallery, Contact
 - Header "Contact" call-to-action button
 - Mobile drawer (right-hand, 280 px) with the same links
 
@@ -46,7 +47,17 @@ The desktop nav highlights the section currently in view using an `IntersectionO
 
 ### 1.3 Routes
 
-`/` · `/blog/` · `/blog/<slug>/` · `/blog/tag/<tag>/` · `/projects/<slug>/` · `/now/` · `/uses/` · `/rss.xml` · `/404/`
+`/` · `/blog/` · `/blog/<slug>/` · `/blog/tag/<tag>/` · `/projects/<slug>/` · `/now/` · `/uses/` · `/gallery/` · `/rss.xml` · `/404/`
+
+### 1.4 Gallery
+
+Source: `src/pages/gallery/index.astro`, `src/components/sections/GalleryPreview.astro`, data in `src/data/gallery.ts`.
+
+- **Tiles** are 4:3, cropped at build time with `object-cover`, so mixed portrait and landscape originals read as one even grid. Mobile is 2 columns, tablet 3, desktop 4.
+- **Captions** sit under each tile in `text-slate-600 dark:text-slate-400`, which is the secondary-text pair from §10. The tile's accessible name is "View photo N of M: caption".
+- **Viewer** is a native `<dialog>` with a dark backdrop, a counter, Previous and Next buttons, and a caption. Arrow keys move through the set and wrap at both ends. Swipe moves on touch. Escape or a click outside closes it, and focus returns to the tile that opened it.
+- **Hover** scales a tile by 3%. It is disabled under `prefers-reduced-motion`.
+- **Homepage collage** shows the eight `featured` photos in a 2-column (mobile) and 4-column (desktop) grid, with a "View full gallery" link. It sits between Speaking and Media, and uses the slate-50 background like its neighbours.
 
 Every route ends in a slash (`trailingSlash: 'always'`). `/404` without a slash is a real 404.
 

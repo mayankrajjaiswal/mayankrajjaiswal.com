@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Working notes for `mayankrajjaiswal.com`: an Astro 5 + Tailwind 3 static site deployed to GitHub Pages, with a Playwright suite that gates every deploy. Read `DESIGN_SYSTEM.md` §10–11 before touching UI, and `README.md` for the product-level picture.
+Working notes for `www.mjaiswal.com`: an Astro 5 + Tailwind 3 static site deployed to GitHub Pages, with a Playwright suite that gates every deploy. Read `DESIGN_SYSTEM.md` §10–11 before touching UI, and `README.md` for the product-level picture.
 
 Counts quoted in these notes go stale. Re-derive them with `npx playwright test --list` rather than trusting a number written here.
 
@@ -26,7 +26,8 @@ Node 24 is required for CI parity (Astro 5.18.2 accepts 18.20.8, 20.3+, or 22+).
 
 - **Content lives in `src/data/*.ts`**, not in components. Section components read from these files. Current files: `experience`, `projects`, `case-studies`, `certifications`, `research`, `speaking`, `media`, `recognition`, `mobile-security`, `timeline`, and `testimonials` (seeded empty).
 - **Blog posts** are MDX in `src/content/blog/`, validated by the Zod schema in `src/content/config.ts`. A malformed frontmatter block fails the build. `astro.config.mjs` reads `pubDate`/`updatedDate` with plain `fs` to set sitemap `<lastmod>`, so frontmatter dates must stay in `YYYY-MM-DD` form.
-- **Routes:** `/`, `/blog/`, `/blog/<slug>/`, `/blog/tag/<tag>/`, `/projects/<slug>/`, `/now/`, `/uses/`, `/rss.xml`, `/404/`. Sitemap excludes `/404/`.
+- **Routes:** `/`, `/blog/`, `/blog/<slug>/`, `/blog/tag/<tag>/`, `/projects/<slug>/`, `/now/`, `/uses/`, `/gallery/`, `/rss.xml`, `/404/`. Sitemap excludes `/404/`.
+- **Gallery photos** are files in `src/assets/gallery/`, described by `src/data/gallery.ts` (file, alt, caption, category, `featured`). `src/data/gallery-images.ts` globs the folder with `import.meta.glob`, so only images imported through `astro:assets` are optimised. Never reference gallery photos from `public/`. Masters are 2000 px JPEG; Astro generates the AVIF/WebP sizes. Exactly eight items must be `featured`, which feeds the homepage collage. `tests/gallery.spec.ts` checks that every file is listed, every entry has alt text and a caption, and the image byte budget holds.
 - **`src/layouts/Layout.astro`** owns `<head>`: meta and Open Graph tags, the CSP (`cspDirectives` array), the blocking theme script, the frame-buster, the portrait preload, and JSON-LD. The homepage emits `ProfilePage` with the `Person` as `mainEntity`, not a bare `Person`. Article pages emit `TechArticle`, with `about` entities derived from tags.
 - **Homepage composition** is in `src/pages/index.astro`. Testimonials is mounted but renders nothing while its data is empty.
 - **Interactivity** is inline `<script is:inline>` in components: theme toggle, header scroll-spy, mobile drawer, security simulator, contact-form state. There is no bundler-processed client JS.
@@ -50,11 +51,13 @@ Node 24 is required for CI parity (Astro 5.18.2 accepts 18.20.8, 20.3+, or 22+).
 
 **Runtime class toggling must include the `dark:` variant.** Adding `text-slate-600` from JavaScript without `dark:text-slate-400` breaks dark mode. Tailwind only emits classes it finds in scanned source, so a class added at runtime must also appear literally in markup somewhere.
 
+**The gallery viewer is a native `<dialog>` opened with `showModal()`.** The browser makes the rest of the page inert, so focus is restored to the opening tile in the dialog's `close` event, after the page is interactive again. Restoring it earlier, while the dialog is still open, loses focus.
+
 **Order matters when hiding a panel:** restore focus *before* setting `inert`. WebKit clears focus the moment `inert` lands and discards a later `.focus()` call.
 
 ## Testing
 
-**10 spec files, 143 tests per engine, 429 total** (`npx playwright test --list`). Shared utilities live in `tests/helpers.ts`: use `goto()`, `applyTheme()`, `ALL_PAGES`, and `THEMES` rather than re-rolling navigation or theme switching.
+**11 spec files, 161 tests per engine, 483 total** (`npx playwright test --list`). Shared utilities live in `tests/helpers.ts`: use `goto()`, `applyTheme()`, `ALL_PAGES`, and `THEMES` rather than re-rolling navigation or theme switching.
 
 | Spec | Guards |
 | --- | --- |

@@ -33,19 +33,19 @@ const breadcrumbJsonLd = {
       "@type": "ListItem",
       "position": 1,
       "name": "Home",
-      "item": "https://mayankrajjaiswal.com/"
+      "item": "https://www.mjaiswal.com/"
     },
     {
       "@type": "ListItem",
       "position": 2,
       "name": "Blog",
-      "item": "https://mayankrajjaiswal.com/blog/"
+      "item": "https://www.mjaiswal.com/blog/"
     },
     {
       "@type": "ListItem",
       "position": 3,
       "name": frontmatter.title,
-      "item": `https://mayankrajjaiswal.com/blog/${slug}/`
+      "item": `https://www.mjaiswal.com/blog/${slug}/`
     }
   ]
 };
@@ -108,7 +108,7 @@ const breadcrumbJsonLd = {
             
             <!-- Share on LinkedIn -->
             <a 
-              href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent('https://mayankrajjaiswal.com/blog/' + slug + '/')}`}
+              href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent('https://www.mjaiswal.com/blog/' + slug + '/')}`}
               target="_blank"
               rel="noopener noreferrer"
               class="p-2 text-slate-500 hover:text-[#0a66c2] dark:text-slate-400 dark:hover:text-[#0a66c2] rounded-lg hover:bg-slate-100 dark:hover:bg-slate-900 transition-colors"
@@ -120,7 +120,7 @@ const breadcrumbJsonLd = {
 
             <!-- Share on X (Twitter) -->
             <a 
-              href={`https://twitter.com/intent/tweet?url=${encodeURIComponent('https://mayankrajjaiswal.com/blog/' + slug + '/')}&text=${encodeURIComponent(frontmatter.title)}`}
+              href={`https://twitter.com/intent/tweet?url=${encodeURIComponent('https://www.mjaiswal.com/blog/' + slug + '/')}&text=${encodeURIComponent(frontmatter.title)}`}
               target="_blank"
               rel="noopener noreferrer"
               class="p-2 text-slate-500 hover:text-black dark:text-slate-400 dark:hover:text-white rounded-lg hover:bg-slate-100 dark:hover:bg-slate-900 transition-colors"

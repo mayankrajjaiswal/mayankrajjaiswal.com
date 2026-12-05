@@ -38,7 +38,7 @@ The official personal site of **Mayank Raj Jaiswal**, Enterprise Security Archit
 | Image tooling | `sharp` (dev-only, used by `scripts/generate-images.mjs`) | 0.35.x |
 | Testing | Playwright + `@axe-core/playwright` across Chromium, Firefox, WebKit | 1.61.1 |
 | Runtime | Node 24 (CI pins 24; local v24.15.0) | — |
-| Host | GitHub Pages, custom domain `mayankrajjaiswal.com` (DNS at GoDaddy) | — |
+| Host | GitHub Pages, custom domain `www.mjaiswal.com` (DNS at GoDaddy; the old `mayankrajjaiswal.com` redirects to it at the registrar) | — |
 
 The site has **no client-side framework**. Astro ships no framework runtime, and the test suite asserts zero external script bundles on load. Interactivity (theme toggle, drawer, scroll-spy, security simulator, contact form feedback) is small inline `<script is:inline>` blocks.
 
@@ -70,7 +70,7 @@ src/
   pages/                       index, blog (index, [slug], tag/[tag]), projects/[slug],
                                now, uses, rss.xml, 404
   styles/global.css            @font-face, base styles, print stylesheet
-tests/                         10 Playwright spec files + shared helpers
+tests/                         11 Playwright spec files + shared helpers
 astro.config.mjs               Site URL, trailingSlash: 'always', sitemap lastmod, MDX
 playwright.config.ts           Three engines; builds and previews before testing
 tailwind.config.mjs            Colour scale (50–950), fonts, darkMode
@@ -92,6 +92,7 @@ Almost all copy lives in typed data files, so most edits do not touch components
 | Certifications | `src/data/certifications.ts` |
 | Research and publications | `src/data/research.ts` |
 | Speaking engagements | `src/data/speaking.ts` |
+| Gallery photos (alt text, captions, homepage featured set) | `src/data/gallery.ts`; image files in `src/assets/gallery/` |
 | Media appearances, recognition | `src/data/media.ts`, `src/data/recognition.ts` |
 | Mobile security areas and defence layers | `src/data/mobile-security.ts` |
 | Testimonials | `src/data/testimonials.ts` (seeded empty; section auto-hides) |
@@ -103,9 +104,9 @@ Blog posts are rendered at `/blog/<slug>/` with canonical links, JSON-LD (`TechA
 
 ## Features
 
-**Homepage sections** (in order): Hero, About, Experience, Projects, Research, Mobile Security, Security Simulator, Recent Writing, Speaking, Media, Recognition, Testimonials (auto-hidden while empty), Certifications, Timeline, Contact.
+**Homepage sections** (in order): Hero, About, Experience, Projects, Research, Mobile Security, Security Simulator, Recent Writing, Speaking, Gallery (eight-photo collage), Media, Recognition, Testimonials (auto-hidden while empty), Certifications, Timeline, Contact.
 
-**Other routes:** `/blog/` index, `/blog/<slug>/`, `/blog/tag/<tag>/`, `/projects/<slug>/` case studies, `/now/`, `/uses/`, `/rss.xml`, and a `/404/` page.
+**Other routes:** `/blog/` index, `/blog/<slug>/`, `/blog/tag/<tag>/`, `/projects/<slug>/` case studies, `/now/`, `/uses/`, `/gallery/` (full photo set with a keyboard- and swipe-navigable viewer), `/rss.xml`, and a `/404/` page.
 
 1. **Blogging hub (MDX).** Content Collections compile `.mdx` into individual pages with tag archives and a responsive reading layout. Feeds are generated with `@astrojs/rss`.
 2. **Anti-flicker theme engine.** A blocking script in `<head>` resolves the theme from `localStorage` or the OS preference before first paint, so there is no flash. A manual toggle lives in the header.
@@ -196,7 +197,7 @@ Do not leave a preview server running from a plain `npm run build`. Playwright w
 
 The Playwright suite guards accessibility, SEO, security, performance, content integrity, and PWA behaviour. It runs on **Chromium, Firefox, and WebKit**.
 
-**Size:** 10 spec files, **143 tests per engine, 429 in total**, with roughly 300 `expect()` calls. Counts come from `npx playwright test --list`.
+**Size:** 11 spec files, **161 tests per engine, 483 in total**, with roughly 300 `expect()` calls. Counts come from `npx playwright test --list`.
 
 | Spec | Covers |
 | --- | --- |
@@ -242,9 +243,9 @@ CI runs **Chromium only** for speed. Run all three engines locally before pushin
 
 1. Point DNS `A` records for the apex at GitHub's addresses: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`.
 2. Add a `CNAME` for `www` pointing to `mayankrajjaiswal.github.io`.
-3. In the repository's **Settings → Pages**, save `mayankrajjaiswal.com` as the custom domain and enable **Enforce HTTPS**.
+3. In the repository's **Settings → Pages**, save `www.mjaiswal.com` as the custom domain and enable **Enforce HTTPS**.
 
-`astro.config.mjs` sets `site: 'https://mayankrajjaiswal.com'` and `trailingSlash: 'always'`. GitHub Pages 301-redirects `/blog/foo` to `/blog/foo/`, so every internal link and every canonical needs the trailing slash.
+`astro.config.mjs` sets `site: 'https://www.mjaiswal.com'` and `trailingSlash: 'always'`. GitHub Pages 301-redirects `/blog/foo` to `/blog/foo/`, so every internal link and every canonical needs the trailing slash.
 
 ---
 

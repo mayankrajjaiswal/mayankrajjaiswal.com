@@ -126,7 +126,7 @@ test.describe('Book & scholarly-article structured data', () => {
     expect(book, 'homepage must emit a Book JSON-LD node').toBeTruthy();
     expect(book.name).toContain('Implementing Enterprise Cybersecurity');
     expect(book.url).toMatch(/^https:\/\//);
-    expect(book.author['@id']).toBe('https://mayankrajjaiswal.com/#person');
+    expect(book.author['@id']).toBe('https://www.mjaiswal.com/#person');
   });
 
   test('homepage emits a ScholarlyArticle node linking to IEEE Xplore', async ({ page }) => {
@@ -178,7 +178,7 @@ test.describe('Content accuracy fixes', () => {
 
   test('llms.txt blog links are all trailing-slashed', () => {
     const src = readFileSync('public/llms.txt', 'utf8');
-    const blogUrls = [...src.matchAll(/https:\/\/mayankrajjaiswal\.com\/blog\/[a-z0-9-]+/g)].map((m) => m[0]);
+    const blogUrls = [...src.matchAll(/https:\/\/www.mjaiswal.com\/blog\/[a-z0-9-]+/g)].map((m) => m[0]);
     expect(blogUrls.length).toBeGreaterThan(0);
     for (const url of blogUrls) {
       const followedByChar = src[src.indexOf(url) + url.length];

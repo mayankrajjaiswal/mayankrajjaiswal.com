@@ -23,7 +23,7 @@ test.describe('Meta tags', () => {
 
       expect(meta.title, `${path} title`).toBeTruthy();
       expect(meta.description.length, `${path} description length`).toBeGreaterThan(50);
-      expect(meta.canonical, `${path} canonical`).toMatch(/^https:\/\/mayankrajjaiswal\.com\//);
+      expect(meta.canonical, `${path} canonical`).toMatch(/^https:\/\/www.mjaiswal.com\//);
       expect(meta.viewport, `${path} viewport`).toContain('width=device-width');
       expect(meta.ogTitle, `${path} og:title`).toBeTruthy();
       expect(meta.ogImage, `${path} og:image`).toMatch(/^https:\/\//);
@@ -102,7 +102,7 @@ test.describe('Structured data', () => {
     expect(person['@type']).toBe('Person');
     expect(person.name).toBe('Mayank Raj Jaiswal');
     expect(person.jobTitle).toBe('Enterprise Security Architect');
-    expect(person.url).toMatch(/^https:\/\/mayankrajjaiswal\.com/);
+    expect(person.url).toMatch(/^https:\/\/www.mjaiswal.com/);
     expect(person.image).toMatch(/^https:\/\//);
     expect(Array.isArray(person.knowsAbout)).toBe(true);
     expect(person.knowsAbout.length).toBeGreaterThan(3);
@@ -171,13 +171,13 @@ test.describe('Structured data', () => {
   });
 
   /**
-   * Every mayankrajjaiswal.com URL embedded in JSON-LD must carry the trailing
+   * Every mjaiswal.com URL embedded in JSON-LD must carry the trailing
    * slash the site actually serves under trailingSlash: 'always' -- a bare
    * '/blog' or '/blog/${slug}' 301-redirects, contradicting the page's own
    * canonical and the "no internal link points at a redirecting URL" rule
    * already enforced for <a> elements.
    */
-  test('every mayankrajjaiswal.com URL in JSON-LD is trailing-slashed', async ({ page }) => {
+  test('every mjaiswal.com URL in JSON-LD is trailing-slashed', async ({ page }) => {
     for (const path of ALL_PAGES) {
       await goto(page, path);
       const blocks = await page.locator('script[type="application/ld+json"]').allTextContents();
@@ -188,7 +188,7 @@ test.describe('Structured data', () => {
         const found = new Set<string>();
         const walk = (value: unknown) => {
           if (typeof value === 'string') {
-            if (/^https:\/\/mayankrajjaiswal\.com/.test(value)) found.add(value);
+            if (/^https:\/\/www.mjaiswal.com/.test(value)) found.add(value);
           } else if (Array.isArray(value)) {
             value.forEach(walk);
           } else if (value && typeof value === 'object') {
@@ -217,7 +217,7 @@ test.describe('Crawlability', () => {
     expect(res.status()).toBe(200);
     const body = await res.text();
     expect(body).toContain('Allow: /');
-    expect(body).toMatch(/Sitemap:\s*https:\/\/mayankrajjaiswal\.com\/sitemap-index\.xml/);
+    expect(body).toMatch(/Sitemap:\s*https:\/\/www.mjaiswal.com\/sitemap-index\.xml/);
   });
 
   test('sitemap lists every blog post and excludes 404', async ({ request }) => {
@@ -280,7 +280,7 @@ test.describe('Crawlability', () => {
     // Links must be trailing-slashed absolute URLs.
     for (const item of items) {
       const link = item.match(/<link>([^<]+)<\/link>/)?.[1] ?? '';
-      expect(link).toMatch(/^https:\/\/mayankrajjaiswal\.com\/blog\/[^/]+\/$/);
+      expect(link).toMatch(/^https:\/\/www.mjaiswal.com\/blog\/[^/]+\/$/);
     }
   });
 });
@@ -354,7 +354,7 @@ test.describe('Internal linking', () => {
     await goto(page, '/');
     const unsafe = await page.evaluate(() =>
       [...document.querySelectorAll('a[href^="http"]')]
-        .filter((a) => !a.getAttribute('href')!.includes('mayankrajjaiswal.com'))
+        .filter((a) => !a.getAttribute('href')!.includes('mjaiswal.com'))
         .filter((a) => {
           const rel = a.getAttribute('rel') || '';
           return a.getAttribute('target') === '_blank' && !rel.includes('noopener');

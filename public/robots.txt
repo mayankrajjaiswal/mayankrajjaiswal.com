@@ -13,4 +13,4 @@ Allow: /
 User-agent: FacebookBot
 Allow: /
 
-Sitemap: https://mayankrajjaiswal.com/sitemap-index.xml
+Sitemap: https://www.mjaiswal.com/sitemap-index.xml

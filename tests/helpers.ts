@@ -15,6 +15,7 @@ export const ALL_PAGES = [
   '/blog/tag/iam/',
   '/now/',
   '/uses/',
+  '/gallery/',
   '/projects/gps-tracking-platform/',
   '/404/',
 ] as const;

@@ -7,11 +7,13 @@ const links = [
   { label: 'Research', href: '/#research' },
   { label: 'Mobile', href: '/#mobile-security' },
   { label: 'Blog', href: '/blog/' },
+  { label: 'Gallery', href: '/gallery/' },
   { label: 'Contact', href: '/#contact' },
 ];
 
 const currentPath = Astro.url.pathname;
 const isBlog = currentPath.startsWith('/blog');
+const isGallery = currentPath.startsWith('/gallery');
 ---
 
 <header class="fixed top-0 w-full z-50 bg-white/80 dark:bg-slate-950/80 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800/80 transition-all duration-300">
@@ -23,7 +25,7 @@ const isBlog = currentPath.startsWith('/blog');
     <!-- Desktop Navigation -->
     <nav class="hidden md:flex items-center gap-6">
       {links.map(link => {
-        const isLinkActive = (link.href === '/blog/' && isBlog) || (link.href === '/' && currentPath === '/');
+        const isLinkActive = (link.href === '/blog/' && isBlog) || (link.href === '/gallery/' && isGallery) || (link.href === '/' && currentPath === '/');
         return (
           <a 
             href={link.href}
@@ -124,7 +126,7 @@ const isBlog = currentPath.startsWith('/blog');
         
         <nav class="flex flex-col gap-4">
           {links.map(link => {
-            const isLinkActive = (link.href === '/blog/' && isBlog) || (link.href === '/' && currentPath === '/');
+            const isLinkActive = (link.href === '/blog/' && isBlog) || (link.href === '/gallery/' && isGallery) || (link.href === '/' && currentPath === '/');
             return (
               <a 
                 href={link.href}

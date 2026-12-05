@@ -40,6 +40,9 @@ This is the operating guide for the site: where content lives, how to publish an
 │   │   ├── certifications.ts      # Certifications and credentials
 │   │   ├── speaking.ts            # Speaking engagements
 │   │   ├── media.ts               # Media and press appearances
+│   │   ├── gallery.ts             # Gallery photo entries: alt, caption, featured flag
+│   │   ├── gallery-images.ts      # Build-time registry for src/assets/gallery
+│   │   ├── gallery/               # (under src/assets) the gallery photo masters
 │   │   ├── recognition.ts         # Advisory roles and recognition
 │   │   └── testimonials.ts        # Seeded EMPTY; section hidden until filled
 │   ├── components/
@@ -56,7 +59,7 @@ This is the operating guide for the site: where content lives, how to publish an
 │   │   ├── rss.xml.ts             # RSS feed
 │   │   └── 404.astro
 │   └── styles/global.css          # @font-face, reduced-motion rules, print styles
-├── tests/                         # 10 spec files, 143 tests per engine (see §4)
+├── tests/                         # 11 spec files, 161 tests per engine (see §4)
 ├── astro.config.mjs               # Site URL, trailingSlash, sitemap (404 excluded, blog lastmod), MDX
 ├── playwright.config.ts           # Three engines; builds and previews before testing
 ├── tailwind.config.mjs            # Manual 'class' dark mode; slate palette 50–950
@@ -87,6 +90,7 @@ This is the operating guide for the site: where content lives, how to publish an
 | Certifications and education | `src/data/certifications.ts` |
 | Speaking engagements | `src/data/speaking.ts` |
 | Media and press | `src/data/media.ts` |
+| Gallery photos and captions | `src/data/gallery.ts` (files in `src/assets/gallery/`) |
 | Advisory and recognition | `src/data/recognition.ts` |
 | Recommendations (testimonials) | `src/data/testimonials.ts` |
 | Blog posts | New file in `src/content/blog/` |
@@ -155,6 +159,29 @@ The hero image is served as pre-cropped AVIF, WebP, and JPEG at 1x (448 px) and 
 3. **Look at the output before you commit.** The crop anchors to the top (`position: 'north'`) so the head stays in frame in the 4:5 box.
 4. If the rendered size changes, update the `width` and `height` attributes in `src/components/sections/Hero.astro` (currently 448 × 560) and the `imagesrcset` preloads in `src/layouts/Layout.astro` so they match.
 
+### 2.4a How to add a gallery photo
+
+The gallery has two parts: the image file and a typed entry describing it. Both are required; `tests/gallery.spec.ts` fails if they disagree.
+
+1. Export the photo as a JPEG with a 2000 px long edge, without EXIF or GPS metadata. Sharp drops metadata unless `.withMetadata()` is called, so the resize script above is safe. Name it in lowercase with hyphens, for example `talk-cloud-security-2026.jpg`, and copy it into `src/assets/gallery/`.
+2. Add an entry to `galleryItems` in `src/data/gallery.ts`:
+
+   ```ts
+   {
+     file: 'talk-cloud-security-2026.jpg',
+     alt: 'Speaker on stage beside a slide titled "Cloud Security", with an audience in the foreground.',
+     caption: 'Cloud security talk, 2026',
+     category: 'Speaking',
+   },
+   ```
+
+   - `alt` describes what is visible, in 30 to 220 characters. Do not begin with "Photo of" or "Image of".
+   - `caption` is a short factual line. Do not name people who are not already named on the site.
+   - `featured: true` puts the photo in the homepage collage. Exactly **eight** entries must be featured; the test enforces it.
+3. Run `npm run test -- --project=chromium --grep gallery`, then commit.
+
+Files in `src/assets/gallery/` that no entry references fail the data test. Remove the file and its entry together.
+
 ### 2.5 Editing colours safely
 
 `tailwind.config.mjs` defines the `slate` palette only for shades 50–950. A class using any other shade (`slate-750`, `blue-350`) compiles to nothing and fails silently, with no build error and no applied style. If a colour does not take effect, check the shade exists. See `DESIGN_SYSTEM.md` §10 for the contrast pairings the test suite enforces.
@@ -207,7 +234,7 @@ npm run test
 
 The suite covers accessibility on every route in both themes, SEO and structured data, the CSP, fonts and images, PWA, touch targets, responsive overflow, mobile security, and content integrity.
 
-**Size:** 10 spec files, 143 tests per engine, 429 in total. To check the current numbers, run `npx playwright test --list`. Do not quote counts from this document or from the other docs. They drift.
+**Size:** 11 spec files, 161 tests per engine, 483 in total. To check the current numbers, run `npx playwright test --list`. Do not quote counts from this document or from the other docs. They drift.
 
 Useful variants:
 

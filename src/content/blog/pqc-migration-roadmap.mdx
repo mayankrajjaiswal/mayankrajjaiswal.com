@@ -1,0 +1,53 @@
+---
+title: "Post-Quantum Migration Roadmap: Building a Cryptographic Inventory First"
+description: "A practical sequence for moving an enterprise to post-quantum cryptography: build the cryptographic inventory, classify data by how long it must stay confidential, then plan the migration in phases with clear exit criteria."
+pubDate: "2026-12-25"
+tags: ["PQC Migration", "Post-Quantum", "Cryptography", "Risk Management"]
+---
+
+A post-quantum migration programme usually starts in the wrong place. Teams pick an algorithm, buy a library or announce a target date, and only later discover which systems depend on RSA and elliptic-curve keys. The inventory should come first. Without it, the roadmap is a guess, and the cost estimate is too.
+
+NIST published FIPS 203, FIPS 204 and FIPS 205 in August 2024. FN-DSA is being standardised as FIPS 206 but was not final at the time of writing, and HQC was selected in March 2025 as a backup key-encapsulation method with its standard still in development. Draft guidance in NIST IR 8547 proposed transition milestones for deprecating and then disallowing quantum-vulnerable public-key algorithms. Check the current status of those documents before you commit dates, because they have changed during the drafting cycle.
+
+## Step 1: Build the cryptographic inventory
+
+The inventory lists every place the organisation uses public-key cryptography. That includes obvious items such as TLS endpoints, certificate authorities and code-signing keys, and less obvious ones such as:
+
+- Embedded device firmware that verifies signed updates
+- Hardware Security Module partitions and the key types they hold
+- Client libraries bundled inside mobile applications
+- Document and email signing in line-of-business tools
+- Vendor appliances and SaaS integrations that terminate TLS on the organisation's behalf
+
+For each item, record the algorithm and key size, the owner, the data or trust decision it protects, and whether the algorithm can be replaced by configuration or needs a code change. Most of the effort is in the last two columns.
+
+## Step 2: Classify by confidentiality lifetime
+
+Not every asset carries the same risk. Data that must stay confidential for ten years is exposed to the harvest-now, decrypt-later threat today, while a short-lived session key is not. Classify each data flow by how long its confidentiality must last and by whether an attacker could collect it now. Assets that protect long-lived secrets move up the queue.
+
+Signature systems are classified differently. A signature needs to remain trustworthy only as long as a verifier relies on it. Firmware signing keys and root certificates have long lifetimes and high impact, so they belong near the top. Short-lived service certificates can follow the normal renewal cycle.
+
+## Step 3: Plan the phases
+
+A workable roadmap has four phases:
+
+1. **Prepare.** Finish the inventory, establish the algorithm registry and define acceptance tests for each product.
+2. **Pilot.** Migrate one high-value path, such as internal certificate issuance, and measure size, latency and client compatibility.
+3. **Hybrid.** Run classical and post-quantum algorithms together where clients support it, and track which clients still require classical-only handling.
+4. **Retire.** Disable classical-only paths once telemetry shows that dependencies have moved, and record the exit criteria in the change record.
+
+Each phase needs an owner and a measurable exit condition. Vague goals such as "complete PQC readiness" cannot be checked, so they tend to drift.
+
+## Step 4: Manage the vendor dependency
+
+Much of the inventory sits with suppliers. Ask each supplier for their post-quantum roadmap, the algorithms and parameter sets they support, and whether their cryptographic modules carry current FIPS 140-3 validation for those algorithms. A product that claims support without a validation record should be treated as a gap until the record is produced.
+
+## What to report to leadership
+
+Leaders need three numbers: how many quantum-vulnerable assets are in scope, how many of the highest-priority assets have a tested migration path, and how many dependencies outside the organisation's control remain open. These numbers show progress without requiring a technical briefing.
+
+The [PKI migration guide](/blog/post-quantum-cryptography-pki-migration/) covers the certificate side of this roadmap in detail, and the [crypto-agility architecture](/blog/crypto-agility-architecture/) post describes the design changes that make each phase cheaper.
+
+## Sources
+
+Primary references: the [NIST post-quantum cryptography project](https://csrc.nist.gov/projects/post-quantum-cryptography) and the [NIST IR 8547 initial public draft](https://csrc.nist.gov/pubs/ir/8547/ipd), which has since been superseded by a final version that should be checked for current milestones.

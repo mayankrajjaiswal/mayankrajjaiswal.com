@@ -17,11 +17,14 @@ As security leaders, we must design and transition our **Public Key Infrastructu
 
 ## The NIST Post-Quantum Cryptography Standard Selection
 
-Following a multi-year global evaluation, the National Institute of Standards and Technology (NIST) finalized the primary standards for Post-Quantum Cryptography (PQC). The primary algorithms selected are based on **Lattice-Based Cryptography**:
+Following a multi-year global evaluation, the National Institute of Standards and Technology (NIST) published its first post-quantum standards in August 2024: FIPS 203, FIPS 204 and FIPS 205. Most of them are based on **Lattice-Based Cryptography**:
 
-1. **ML-KEM (formerly Kyber):** The primary standard selected for general encryption, such as securing TLS handshakes and establishing key encapsulation mechanisms.
-2. **ML-DSA (formerly Dilithium):** The primary standard selected for digital signatures, such as code signing, document validation, and identity assertions.
-3. **FN-DSA (formerly Falcon):** An alternative, highly efficient signature standard based on NTRU lattices, ideal for low-memory firmware constraints.
+1. **ML-KEM (FIPS 203, formerly Kyber):** The standard for key establishment, such as setting up TLS sessions.
+2. **ML-DSA (FIPS 204, formerly Dilithium):** The primary standard for digital signatures, such as code signing, document validation, and certificates.
+3. **SLH-DSA (FIPS 205):** A hash-based signature standard. It is the most conservative option, but its signatures are much larger than ML-DSA's.
+4. **FN-DSA (formerly Falcon):** Selected for standardisation as a compact signature scheme over NTRU lattices, suited to constrained firmware. It is not yet a final FIPS, so check its status before you deploy it.
+
+NIST also selected **HQC** in March 2025 as a backup key-establishment scheme built on a different mathematical approach. It is still in standardisation.
 
 ### Key Size Comparisons: Classic vs. Quantum-Safe
 
@@ -31,7 +34,7 @@ One of the greatest architectural challenges of the PQC transition is the signif
 | :--- | :--- | :--- | :--- |
 | **ECDSA P-256** *(Classic)* | Signature | 64 | 64 |
 | **RSA-3072** *(Classic)* | Signature | 384 | 382 |
-| **ML-DSA-65** *(Quantum-Safe)* | Signature | 1,952 | 3,300 |
+| **ML-DSA-65** *(Quantum-Safe)* | Signature | 1,952 | 3,309 |
 | **ML-KEM-768** *(Quantum-Safe)* | Key Exchange | 1,184 | 1,088 |
 
 *Architectural Impact:* These larger keys and signatures mean that network packets (e.g., TLS client/server hellos) will expand, potentially causing packet fragmentation, increased handshake latency, and memory overflow on legacy cryptographic chips and embedded devices.
@@ -46,7 +49,7 @@ The migration path follows three distinct phases:
 
 ### Phase 1: Hybrid Certificate Deployment
 
-During the transition, we deploy **Hybrid Certificates** (such as defined in ITU-T X.509 dual-signature draft standards). A hybrid certificate contains both a classic signature (e.g., ECDSA) and a quantum-safe signature (e.g., ML-DSA).
+During the transition, we deploy **hybrid (composite) certificates**. IETF RFC 10073, a Proposed Standard published in November 2026, defines composite ML-DSA for X.509 certificates. It pairs ML-DSA with a classical algorithm such as ECDSA, RSA or Ed25519, so one certificate carries both a classic signature and a quantum-safe one.
 
 ```text
 +-------------------------------------------------------------+
@@ -66,7 +69,7 @@ During the transition, we deploy **Hybrid Certificates** (such as defined in ITU
 +-------------------------------------------------------------+
 ```
 
-* Why Hybrid? Legacy clients that do not understand ML-DSA will simply read the classic ECDSA public key and proceed securely. PQC-compliant clients will verify both signatures, establishing a secure, quantum-safe tunnel immediately.
+* Why hybrid? A verifier that understands only the classic algorithm can still validate the classic signature, provided its certificate profile and libraries accept the composite structure. PQC-capable clients verify both. Whether a given legacy client accepts that structure depends on the profile and must be tested, not assumed.
 
 ### Phase 2: Dual Root of Trust Mappings
 
@@ -85,7 +88,9 @@ Once legacy clients are deprecated or updated via firmware, the hybrid extension
 One of the most critical vectors for PQC transition is our **software supply chain**. Code-signing systems must be upgraded immediately to prevent malicious firmware overrides:
 
 1. **Double Code Signatures:** Sign compiled binaries and secure updates with dual signatures (e.g., RSA-3072 + ML-DSA-87).
-2. **Hardware-Backed Keys:** Store the private ML-DSA signing keys in FIPS 140-3 Level 3 Hardware Security Modules (HSM) that natively support post-quantum key-pair generation.
-3. **Automated Certificate Renewal (ACME):** Due to the complexity of hybrid certificate lifecycles, manual rotation is obsolete. Deploy automated protocols (like ACME or EST) to manage real-time rotations of larger quantum-safe public key certificates.
+2. **Hardware-Backed Keys:** Store the private ML-DSA signing keys in Hardware Security Modules (HSM) that are FIPS 140-3 validated and support post-quantum key-pair generation. Check the module's validation certificate for the exact algorithms it covers.
+3. **Automated certificate renewal:** Hybrid certificate lifecycles are too complex for manual rotation. Automate issuance and renewal, for example with ACME or EST, but first confirm that your CA and client stacks support the new certificate formats.
 
 By establishing cryptographic agility across our certificates, code signing pipelines, and HSM infrastructure today, we ensure our enterprise environments remain resilient, trusted, and fully prepared for the threats of tomorrow.
+
+*Sources and status checks: [NIST post-quantum cryptography project](https://csrc.nist.gov/projects/post-quantum-cryptography), [NIST IR 8547, Transition to Post-Quantum Cryptography Standards](https://csrc.nist.gov/pubs/ir/8547/ipd) (the initial public draft, since superseded by the final report), and [RFC 10073, Composite ML-DSA for X.509](https://datatracker.ietf.org/doc/rfc10073/).*

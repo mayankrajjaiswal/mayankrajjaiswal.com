@@ -1,0 +1,51 @@
+---
+title: "Hybrid Certificate Lifecycle for Post-Quantum PKI"
+description: "Hybrid and composite certificates let an organisation move to post-quantum signatures without breaking clients that only understand classical ones. This post covers issuance, renewal, revocation and chain validation across the certificate lifecycle."
+pubDate: "2026-12-25"
+tags: ["Post-Quantum", "PKI", "Certificate Lifecycle", "Cryptography"]
+---
+
+Certificate lifecycle management is where post-quantum migration becomes operational. Issuance, renewal, revocation and chain building each touch a different system, and each system has its own clients. A certificate profile that is correct on paper can still fail when an older browser, device or validator receives a chain it does not recognise. The lifecycle has to be designed for coexistence, because the classical and post-quantum worlds will overlap for years.
+
+In most PKI estates, the failures that matter are rarely the cryptography itself. They are unclear ownership of each certificate, renewal jobs that fail without anyone noticing and revocation paths that have never been tested end to end. Those problems get worse when certificates become larger and the number of profiles grows.
+
+## What a hybrid certificate is
+
+A hybrid or composite certificate carries a classical and a post-quantum signature, or a classical key alongside a post-quantum key, in a structure that clients can parse. The IETF draft that defines composite ML-DSA for X.509 is now published as [RFC 10073, Composite ML-DSA for X.509 PKI](https://datatracker.ietf.org/doc/rfc10073/). Clients that understand the composite structure can verify it. Clients that do not understand it may reject the certificate or ignore the extension, depending on how the profile is written. That behaviour must be tested, not assumed.
+
+## Issuance
+
+Issuance is the first place to separate profiles. Keep the classical profile for clients that need it, add a hybrid profile for clients that have been tested, and define which systems receive which profile. The issuing CA should record the profile name in the certificate database so that renewal and audit can reproduce the decision later.
+
+Key generation for the post-quantum component should happen inside the CA's HSM, with the same ceremony and audit controls used for classical CA keys. The CA certificate is larger than before, so check that the issuance API, the database column sizes and any upstream proxies accept the new fields.
+
+## Renewal
+
+Renewal is where most lifecycle failures appear. A hybrid certificate has more components, so a renewal job that copies fields from the old certificate can silently drop the post-quantum part. Build renewal tests that compare the profile of the new certificate with the profile of the old one, and alert when they differ without an approved change.
+
+Automated renewal should only be enabled once the CA and every client that consumes the certificate have been confirmed to handle the new format. Until then, renewal can stay manual for the hybrid profile while the classical profile continues to run automatically.
+
+## Revocation and status checking
+
+Revocation paths carry the same risk. CRL files and OCSP responses grow with the number and size of signatures, and some clients cache them with fixed size limits. Measure the size of a status response with the new profile and check it against the largest client you support. Test revocation from end to end, including a revoked hybrid certificate being rejected by a client that checks status, because a revocation path that has never been exercised is not a control.
+
+## Chain validation
+
+Chain building must find the right intermediate for each certificate, and this becomes harder when classical and hybrid intermediates coexist. Publish both chains, document which one each system should send, and test the chain that a client receives, not only the one the CA issues. Where a client cannot validate a hybrid chain, the fallback should be a classical chain issued from the same root policy, not an unmanaged exception.
+
+## Operating the transition
+
+A practical checklist for each certificate profile:
+
+1. Name the owner and the systems that consume the certificate.
+2. Confirm which clients accept the hybrid profile, with tests on the real client versions.
+3. Record the profile in the CA database and in the renewal configuration.
+4. Measure the size of the certificate, its chain and its status responses.
+5. Test renewal, revocation and chain building before enabling automation.
+6. Set a review date for removing the classical fallback.
+
+The [PKI migration guide](/blog/post-quantum-cryptography-pki-migration/) covers the broader PKI design, and the [crypto-agility architecture](/blog/crypto-agility-architecture/) post explains how to keep profile selection configurable. The [migration roadmap](/blog/pqc-migration-roadmap/) places certificate lifecycle work in the overall sequence.
+
+## Sources
+
+Composite structures are described in [RFC 10073, Composite ML-DSA for X.509](https://datatracker.ietf.org/doc/rfc10073/). Algorithm standards are published by the [NIST post-quantum cryptography project](https://csrc.nist.gov/projects/post-quantum-cryptography).

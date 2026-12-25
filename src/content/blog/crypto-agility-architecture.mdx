@@ -1,0 +1,41 @@
+---
+title: "Crypto-Agility Architecture: Designing Systems That Can Change Algorithms Without a Rewrite"
+description: "Crypto-agility is the design property that lets a system replace cryptographic algorithms, key sizes and protocols without rebuilding the product. This post sets out the architecture patterns that make it practical ahead of the post-quantum transition."
+pubDate: "2026-12-25"
+tags: ["Crypto-Agility", "Post-Quantum", "Cryptography", "PKI"]
+---
+
+Most enterprise systems were not designed to change their cryptography. Algorithms were hard-coded into protocol handlers, key formats were assumed, and certificate profiles were copied from one project to the next. When a weakness appears, the cost is not the new algorithm. The cost is finding every place the old one was assumed.
+
+The post-quantum transition makes this problem concrete. NIST published its first post-quantum standards in August 2024 (FIPS 203 for ML-KEM, FIPS 204 for ML-DSA and FIPS 205 for SLH-DSA). Organisations will need to run classical and post-quantum algorithms side by side for years, and some will need to retire algorithms that are still in use today. A system that cannot change its cryptography in a controlled way will spend that period in emergency mode.
+
+## What crypto-agility means in practice
+
+Crypto-agility is not a product feature. It is a set of properties that a design either has or does not have:
+
+- **Algorithms are named, not assumed.** Every stored key, signature and certificate carries an identifier that says which algorithm and parameter set produced it. Software that reads the identifier can choose the right verifier.
+- **Policy lives outside the code.** Which algorithms are allowed, which are deprecated and which are mandatory belong in configuration that security owners can review and change, not in a constant buried in a library.
+- **Providers sit behind an interface.** Application code asks for a signing operation. A provider layer decides whether that is a software library, a PKCS#11 token or a cloud key service, and which algorithm it uses.
+- **Hybrid operation is a supported state.** A system should be able to produce and verify a classical signature and a post-quantum signature for the same object, and to accept either during a transition window.
+
+## Patterns that make the properties real
+
+The first pattern is an algorithm registry. Each supported algorithm, with its identifier, key size, signature size and approved usage, is declared once. Every module that signs or encrypts looks up the registry rather than constructing an algorithm directly. When a new algorithm is added, the registry changes and the modules pick it up through the same path.
+
+The second is versioned data formats. Envelopes, tokens and certificate records should include a version field from the first release. The cost is a few bytes and an extra parse step. The benefit is that old and new formats can be told apart without guessing.
+
+The third is test doubles for every provider. A crypto-agility test suite runs the same operations through each provider and checks that the results verify across them. This catches the common failure where two libraries disagree on an encoding, a padding rule or a byte order.
+
+## Size and performance are design inputs
+
+Post-quantum signatures and public keys are much larger than the elliptic-curve values most systems were sized for. For example, the ML-DSA-65 parameter set has a 1,952-byte public key and a 3,309-byte signature. A protocol message, certificate chain or firmware manifest that fits comfortably today may not fit after the change. Agility includes checking message limits, buffer sizes and timeouts before the algorithm is switched on, not after a field failure.
+
+## Where to start
+
+Start with inventory, because agility cannot be added to parts of the system nobody has found. Record which services sign, encrypt, authenticate or verify, which libraries they use and which key stores hold their material. Then pick two or three high-value paths, such as certificate issuance or code signing, and make them agile first. The [PKI migration guide](/blog/post-quantum-cryptography-pki-migration/) covers the certificate side in more depth, and the [migration roadmap](/blog/pqc-migration-roadmap/) describes how to sequence the wider inventory work.
+
+Crypto-agility does not remove the need to migrate. It makes the migration a series of configuration changes and tested rollouts instead of a single large project with an uncertain end date.
+
+## Sources
+
+Standards referenced in this post are published by the [NIST post-quantum cryptography project](https://csrc.nist.gov/projects/post-quantum-cryptography). Composite certificate structures are described in [RFC 10073, Composite ML-DSA for X.509](https://datatracker.ietf.org/doc/rfc10073/).

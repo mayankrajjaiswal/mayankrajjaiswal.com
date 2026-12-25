@@ -1,0 +1,46 @@
+---
+title: "Post-Quantum Code Signing, HSMs and Firmware Trust"
+description: "Signing keys for software and firmware have long lifetimes and sit at the root of trust, which makes them early candidates for post-quantum migration. This post covers key generation in HSMs, larger signatures in boot chains, and how to plan verification on constrained devices."
+pubDate: "2026-12-25"
+tags: ["Post-Quantum", "Code Signing", "HSM", "Firmware"]
+---
+
+Code-signing and firmware-signing keys share three properties that make them urgent in the post-quantum transition. They have long validity periods, they establish trust for everything that runs on a device, and a compromised key cannot be fixed by reissuing a certificate to a single user. A signature that was trusted in the field can still be accepted years later. These keys need attention before the threat is practical, not after.
+
+The points below draw on general experience with PKCS#11 HSM integration and firmware-signing controls. The post-quantum specifics are based on the standards and vendor documentation cited at the end, not on a deployment of those algorithms.
+
+## Generate and hold keys inside the HSM
+
+Post-quantum private keys should be generated inside a hardware module where the vendor supports it, and never exported in plain form. The control points are the same as for classical keys: restricted sign-only roles, dual control for key ceremonies, audit logging and a documented backup procedure. What changes is the list of supported mechanisms. Before a module is chosen, confirm that it supports the specific ML-DSA or SLH-DSA parameter set the signing process needs, and that the FIPS 140-3 validation certificate covers that mechanism. Module support is not the same as validation, so both need to be checked.
+
+## Plan for larger signatures in the boot chain
+
+Firmware signing is the place where size matters most. An ML-DSA-65 signature is 3,309 bytes and its public key is 1,952 bytes. A boot chain that stores a few signatures and certificates can grow by several kilobytes. On a device with limited flash or a tight boot-time budget, that growth needs to be measured on the real hardware rather than estimated.
+
+Three checks help before any change reaches devices:
+
+- The bootloader or verifier has enough memory for the larger key and signature buffers.
+- Update packages still fit within download and storage limits.
+- Verification time on the lowest-powered supported device stays within the update window.
+
+If any check fails, the answer may be a different parameter set, a hash-based scheme for specific images, or a split between a fast classical check and a post-quantum check that runs in the background. Each option has trade-offs that should be written down before the decision.
+
+## Use transitional dual signatures
+
+During migration, a firmware image can carry both a classical signature and a post-quantum signature. Older devices verify the classical signature and ignore the other. Newer devices verify the post-quantum signature, or both. The rollout rule is then clear: a device accepts an image only when the signatures it understands verify, and the policy for mixed trust is set centrally.
+
+Dual signatures add size and complexity, so they are a transition tool rather than a permanent design. The end state should be a single policy with a documented date after which classical-only images are no longer accepted. Rollback protection must apply to both signatures so that an attacker cannot downgrade a device by presenting an older, weaker image.
+
+## Keep the verifier simple
+
+The verification code on a device is part of the trusted computing base. Adding a post-quantum verifier increases that code, and every extra line is a review and patching cost. Use a reviewed implementation of the standard algorithm rather than an in-house variant, and keep the interface to the rest of the boot chain unchanged so that only the verifier module is replaced.
+
+## Code signing beyond devices
+
+The same logic applies to desktop and server software. Build pipelines that sign artefacts should sign through an HSM-backed service, record which algorithm produced each signature, and publish verification instructions that name the accepted algorithms. Verifiers that run in customer environments need a supported update path, because a package that only the newest client can check will break deployments that have not yet upgraded.
+
+The [migration roadmap](/blog/pqc-migration-roadmap/) explains how to prioritise these keys in the wider inventory, and the [crypto-agility architecture](/blog/crypto-agility-architecture/) post describes how to keep the signing path configurable. For the certificate side of the same keys, see the [PKI migration guide](/blog/post-quantum-cryptography-pki-migration/).
+
+## Sources
+
+Algorithm parameters and sizes are taken from the [NIST post-quantum cryptography project](https://csrc.nist.gov/projects/post-quantum-cryptography), which published FIPS 203, FIPS 204 and FIPS 205 in August 2024. Check the FIPS 140-3 validation record of any module before relying on it for a specific mechanism.

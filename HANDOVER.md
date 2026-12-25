@@ -28,7 +28,7 @@ This is the operating guide for the site: where content lives, how to publish an
 │   └── generate-images.mjs        # Rebuilds portrait derivatives and PWA icons
 ├── src/
 │   ├── content/
-│   │   ├── blog/                  # MDX posts (9 today). Drop a file here to publish.
+│   │   ├── blog/                  # MDX posts (13 today). Drop a file here to publish.
 │   │   └── config.ts              # Zod schema for blog frontmatter
 │   ├── data/                      # Typed site content — edit these, not components
 │   │   ├── experience.ts          # Roles and achievements
@@ -36,6 +36,7 @@ This is the operating guide for the site: where content lives, how to publish an
 │   │   ├── projects.ts            # Featured projects
 │   │   ├── case-studies.ts        # Project case studies (/projects/<slug>/)
 │   │   ├── research.ts            # Research areas and publications
+│   │   ├── pqc.ts                 # Post-quantum areas and migration steps (homepage PQC section)
 │   │   ├── mobile-security.ts     # Mobile security areas and defence layers
 │   │   ├── certifications.ts      # Certifications and credentials
 │   │   ├── speaking.ts            # Speaking engagements
@@ -59,7 +60,7 @@ This is the operating guide for the site: where content lives, how to publish an
 │   │   ├── rss.xml.ts             # RSS feed
 │   │   └── 404.astro
 │   └── styles/global.css          # @font-face, reduced-motion rules, print styles
-├── tests/                         # 11 spec files, 161 tests per engine (see §4)
+├── tests/                         # 12 spec files, 169 tests per engine (see §4)
 ├── astro.config.mjs               # Site URL, trailingSlash, sitemap (404 excluded, blog lastmod), MDX
 ├── playwright.config.ts           # Three engines; builds and previews before testing
 ├── tailwind.config.mjs            # Manual 'class' dark mode; slate palette 50–950
@@ -86,6 +87,7 @@ This is the operating guide for the site: where content lives, how to publish an
 | Featured projects | `src/data/projects.ts` |
 | Project case studies (detail pages) | `src/data/case-studies.ts` |
 | Research areas and publications | `src/data/research.ts` |
+| Post-quantum areas and migration steps (homepage PQC section) | `src/data/pqc.ts` |
 | Mobile security (Knox, firmware, SDK, RASP) | `src/data/mobile-security.ts` |
 | Certifications and education | `src/data/certifications.ts` |
 | Speaking engagements | `src/data/speaking.ts` |
@@ -234,7 +236,7 @@ npm run test
 
 The suite covers accessibility on every route in both themes, SEO and structured data, the CSP, fonts and images, PWA, touch targets, responsive overflow, mobile security, and content integrity.
 
-**Size:** 11 spec files, 161 tests per engine, 483 in total. To check the current numbers, run `npx playwright test --list`. Do not quote counts from this document or from the other docs. They drift.
+**Size:** 12 spec files, 169 tests per engine, 507 in total. To check the current numbers, run `npx playwright test --list`. Do not quote counts from this document or from the other docs. They drift.
 
 Useful variants:
 

@@ -24,7 +24,7 @@ Node 24 is required for CI parity (Astro 5.18.2 accepts 18.20.8, 20.3+, or 22+).
 
 ## Architecture
 
-- **Content lives in `src/data/*.ts`**, not in components. Section components read from these files. Current files: `experience`, `projects`, `case-studies`, `certifications`, `research`, `speaking`, `media`, `recognition`, `mobile-security`, `timeline`, and `testimonials` (seeded empty).
+- **Content lives in `src/data/*.ts`**, not in components. Section components read from these files. Current files: `experience`, `projects`, `case-studies`, `certifications`, `research`, `pqc`, `speaking`, `media`, `recognition`, `mobile-security`, `timeline`, and `testimonials` (seeded empty).
 - **Blog posts** are MDX in `src/content/blog/`, validated by the Zod schema in `src/content/config.ts`. A malformed frontmatter block fails the build. `astro.config.mjs` reads `pubDate`/`updatedDate` with plain `fs` to set sitemap `<lastmod>`, so frontmatter dates must stay in `YYYY-MM-DD` form.
 - **Routes:** `/`, `/blog/`, `/blog/<slug>/`, `/blog/tag/<tag>/`, `/projects/<slug>/`, `/now/`, `/uses/`, `/gallery/`, `/rss.xml`, `/404/`. Sitemap excludes `/404/`.
 - **Gallery photos** are files in `src/assets/gallery/`, described by `src/data/gallery.ts` (file, alt, caption, category, `featured`). `src/data/gallery-images.ts` globs the folder with `import.meta.glob`, so only images imported through `astro:assets` are optimised. Never reference gallery photos from `public/`. Masters are 2000 px JPEG; Astro generates the AVIF/WebP sizes. Exactly eight items must be `featured`, which feeds the homepage collage. `tests/gallery.spec.ts` checks that every file is listed, every entry has alt text and a caption, and the image byte budget holds.
@@ -57,7 +57,7 @@ Node 24 is required for CI parity (Astro 5.18.2 accepts 18.20.8, 20.3+, or 22+).
 
 ## Testing
 
-**11 spec files, 161 tests per engine, 483 total** (`npx playwright test --list`). Shared utilities live in `tests/helpers.ts`: use `goto()`, `applyTheme()`, `ALL_PAGES`, and `THEMES` rather than re-rolling navigation or theme switching.
+**12 spec files, 169 tests per engine, 507 total** (`npx playwright test --list`). Shared utilities live in `tests/helpers.ts`: use `goto()`, `applyTheme()`, `ALL_PAGES`, and `THEMES` rather than re-rolling navigation or theme switching.
 
 | Spec | Guards |
 | --- | --- |
@@ -70,6 +70,7 @@ Node 24 is required for CI parity (Astro 5.18.2 accepts 18.20.8, 20.3+, or 22+).
 | `content.spec.ts` | No placeholder text, post depth, frontmatter validity, duplicate-H1 guard, testimonials, licence claims |
 | `code-quality.spec.ts` | Static source checks: CSP parity across three files, dead listeners, precache list, print stylesheet, SVG and inline-script rules |
 | `mobile-security.spec.ts` | Mobile Security section, its case studies, its blog posts, its schema |
+| `pqc.spec.ts` | PQC section placement and card links, PQC topics in Person `knowsAbout`, removed credential, hero chip, no visible "expert" |
 | `new-features.spec.ts` | Case studies, book and scholarly-article schema, Media and Recognition, Now/Uses, tag archives, content accuracy |
 
 Gotchas, all of which have bitten this project:

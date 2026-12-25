@@ -20,17 +20,18 @@ Source of truth: `src/pages/index.astro`.
 | 3 | Experience | `Experience.astro` | Roles and achievements from `experience.ts` |
 | 4 | Projects | `Projects.astro` | Project cards; detail pages at `/projects/<slug>/` |
 | 5 | Research | `Research.astro` | Research areas and publications |
-| 6 | Mobile Security | `MobileSecurity.astro` (`#mobile-security`) | Knox, firmware integrity, Thales Ezio/OATH SDK, RASP layers |
-| 7 | Security Simulator | `SecuritySimulator.astro` (`#simulator`) | Client-side FIDO2/WebAuthn and OAuth 2.0 walkthroughs |
-| 8 | Recent Writing | `RecentWriting.astro` | Latest posts from the blog collection |
-| 9 | Speaking | `Speaking.astro` | Engagements; links to a press kit that is not yet published |
-| 10 | Gallery | `GalleryPreview.astro` (`#gallery`) | Eight featured photos in a 2-column (mobile) / 4-column grid; links to `/gallery/` |
-| 11 | Media | `Media.astro` | Media and press appearances |
-| 12 | Recognition | `Recognition.astro` | Advisory roles and recognition |
-| 13 | Recommendations | `Testimonials.astro` | Renders only when `testimonials.ts` is non-empty |
-| 14 | Certifications | `Certifications.astro` | Credentials and education |
-| 15 | Timeline | `Timeline.astro` | Career journey |
-| 16 | Contact | `Contact.astro` (`#contact`) | Web3Forms contact form plus direct contact links |
+| 6 | PQC & Crypto-Agility | `PostQuantum.astro` (`#pqc`) | Four evidence-led PQC areas from `pqc.ts`, each linking to its article; a five-step migration strip |
+| 7 | Mobile Security | `MobileSecurity.astro` (`#mobile-security`) | Knox, firmware integrity, Thales Ezio/OATH SDK, RASP layers |
+| 8 | Security Simulator | `SecuritySimulator.astro` (`#simulator`) | Client-side FIDO2/WebAuthn and OAuth 2.0 walkthroughs |
+| 9 | Recent Writing | `RecentWriting.astro` | Latest posts from the blog collection |
+| 10 | Speaking | `Speaking.astro` | Engagements; links to a press kit that is not yet published |
+| 11 | Gallery | `GalleryPreview.astro` (`#gallery`) | Eight featured photos in a 2-column (mobile) / 4-column grid; links to `/gallery/` |
+| 12 | Media | `Media.astro` | Media and press appearances |
+| 13 | Recognition | `Recognition.astro` | Advisory roles and recognition |
+| 14 | Recommendations | `Testimonials.astro` | Renders only when `testimonials.ts` is non-empty |
+| 15 | Certifications | `Certifications.astro` | Credentials and education |
+| 16 | Timeline | `Timeline.astro` | Career journey |
+| 17 | Contact | `Contact.astro` (`#contact`) | Web3Forms contact form plus direct contact links |
 
 The footer (`Footer.astro`) is rendered after the sections.
 

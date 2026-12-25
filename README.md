@@ -60,7 +60,7 @@ scripts/generate-images.mjs    Regenerates portrait derivatives and PWA raster i
 src/
   components/layout/           Header (desktop nav, scroll-spy, mobile drawer), Footer
   components/sections/         One component per homepage section
-  content/blog/                9 MDX posts (validated at build time)
+  content/blog/                13 MDX posts (validated at build time)
   content/config.ts            Zod schema for the blog collection
   data/                        Typed content: experience, projects, case studies,
                                certifications, research, speaking, media, recognition,
@@ -70,7 +70,7 @@ src/
   pages/                       index, blog (index, [slug], tag/[tag]), projects/[slug],
                                now, uses, rss.xml, 404
   styles/global.css            @font-face, base styles, print stylesheet
-tests/                         11 Playwright spec files + shared helpers
+tests/                         12 Playwright spec files + shared helpers
 astro.config.mjs               Site URL, trailingSlash: 'always', sitemap lastmod, MDX
 playwright.config.ts           Three engines; builds and previews before testing
 tailwind.config.mjs            Colour scale (50–950), fonts, darkMode
@@ -104,7 +104,7 @@ Blog posts are rendered at `/blog/<slug>/` with canonical links, JSON-LD (`TechA
 
 ## Features
 
-**Homepage sections** (in order): Hero, About, Experience, Projects, Research, Mobile Security, Security Simulator, Recent Writing, Speaking, Gallery (eight-photo collage), Media, Recognition, Testimonials (auto-hidden while empty), Certifications, Timeline, Contact.
+**Homepage sections** (in order): Hero, About, Experience, Projects, Research, Post-Quantum Cryptography & Crypto-Agility, Mobile Security, Security Simulator, Recent Writing, Speaking, Gallery (eight-photo collage), Media, Recognition, Testimonials (auto-hidden while empty), Certifications, Timeline, Contact.
 
 **Other routes:** `/blog/` index, `/blog/<slug>/`, `/blog/tag/<tag>/`, `/projects/<slug>/` case studies, `/now/`, `/uses/`, `/gallery/` (full photo set with a keyboard- and swipe-navigable viewer), `/rss.xml`, and a `/404/` page.
 
@@ -197,7 +197,7 @@ Do not leave a preview server running from a plain `npm run build`. Playwright w
 
 The Playwright suite guards accessibility, SEO, security, performance, content integrity, and PWA behaviour. It runs on **Chromium, Firefox, and WebKit**.
 
-**Size:** 11 spec files, **161 tests per engine, 483 in total**, with roughly 300 `expect()` calls. Counts come from `npx playwright test --list`.
+**Size:** 12 spec files, **169 tests per engine, 507 in total**, with roughly 300 `expect()` calls. Counts come from `npx playwright test --list`.
 
 | Spec | Covers |
 | --- | --- |
@@ -210,6 +210,7 @@ The Playwright suite guards accessibility, SEO, security, performance, content i
 | `content.spec.ts` | No placeholder text; post depth; frontmatter validity; duplicate-H1 guard; testimonials section behaviour; licence claims |
 | `code-quality.spec.ts` | Static source checks: no assignment-in-condition in inline scripts; no non-standard SVG; no dead `astro:after-swap` listeners; print stylesheet names no removed font; CSP identical across the three files; precache list has no un-slashed routes or unused assets |
 | `mobile-security.spec.ts` | Mobile Security section content, mobile case studies, mobile blog posts, and mobile security schema |
+| `pqc.spec.ts` | PQC section placement and card links, PQC topics in Person `knowsAbout`, removed credential, hero chip, no visible "expert" |
 | `new-features.spec.ts` | Project case studies; book and scholarly-article structured data; Media and Recognition sections; Now and Uses pages; blog tag archives; content accuracy fixes |
 
 ```bash

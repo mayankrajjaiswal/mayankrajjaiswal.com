@@ -12,6 +12,8 @@ export const researchTopics = [
   "Secure SDLC",
   "AI Security",
   "Post Quantum Cryptography",
+  "PQC Migration",
+  "Crypto-Agility",
   "Secure Enterprise Architecture",
   "Cyber Resilience",
   "Digital Identity",

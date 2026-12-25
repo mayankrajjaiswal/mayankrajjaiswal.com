@@ -71,6 +71,13 @@ const getArticleAbout = (tagsArray: string[] = []) => {
       "sameAs": "https://en.wikipedia.org/wiki/Cryptography"
     });
   }
+  if (tagsLower.some(t => ['post-quantum', 'pqc migration'].includes(t))) {
+    aboutList.push({
+      "@type": "Thing",
+      "name": "Post-quantum cryptography",
+      "sameAs": "https://en.wikipedia.org/wiki/Post-quantum_cryptography"
+    });
+  }
   if (tagsLower.some(t => ['fido2', 'iam'].includes(t))) {
     aboutList.push({
       "@type": "Thing",
@@ -105,7 +112,7 @@ const personSchema = {
   // image than the 3:2 original, which crops awkwardly in square/portrait cards.
   "image": "https://www.mjaiswal.com/images/mayank-portrait-896.jpg",
   "jobTitle": "Enterprise Security Architect",
-  "description": "Enterprise Security Architect specializing in Identity & Access Management, Cybersecurity, Artificial Intelligence, Cloud Security, and Enterprise Software Architecture.",
+  "description": "Enterprise Security Architect specializing in Identity & Access Management, Cybersecurity, Artificial Intelligence, Cloud Security, and Enterprise Software Architecture, with research into post-quantum cryptography migration.",
   "worksFor": {
     "@type": "Organization",
     "name": "Thales Group",
@@ -155,11 +162,6 @@ const personSchema = {
       "@type": "EducationalOccupationalCredential",
       "name": "AWS Certified Solutions Architect",
       "credentialCategory": "Professional Certification"
-    },
-    {
-      "@type": "EducationalOccupationalCredential",
-      "name": "Certified Payment Cryptography Specialist",
-      "credentialCategory": "Professional Certification"
     }
   ],
   "knowsAbout": [
@@ -172,6 +174,8 @@ const personSchema = {
     "Runtime Application Self-Protection (RASP)",
     "Samsung Knox",
     "Cryptography & HSMs",
+    "Post-Quantum Cryptography Migration",
+    "Cryptographic Agility",
     "Artificial Intelligence",
     "FIDO2 & Passkeys",
     "OAuth 2.0 & OpenID Connect",

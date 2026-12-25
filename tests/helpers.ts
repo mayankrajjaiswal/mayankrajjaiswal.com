@@ -32,12 +32,16 @@ export const CASE_STUDY_SLUGS = [
 
 /** Blog post slugs, mirroring src/content/blog/*.mdx. */
 export const BLOG_SLUGS = [
+  'crypto-agility-architecture',
   'firmware-upgrade-trust-on-android',
   'future-of-iam-and-ai',
   'hardening-mobile-payments-tokenization-knox',
+  'hybrid-certificate-lifecycle-pqc',
   'passwordless-fido2-passkeys',
   'pkcs11-hsm-envelope-encryption-architecture',
   'post-quantum-cryptography-pki-migration',
+  'pqc-code-signing-hsm-firmware',
+  'pqc-migration-roadmap',
   'rasp-for-mobile-sdks',
   'securing-ai-pipelines-threat-modeling',
   'zero-trust-multi-cloud-architecture',

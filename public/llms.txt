@@ -13,6 +13,11 @@ Enterprise Security Architect, Cybersecurity Researcher, Author, and Technical L
 - **Integrating AI into Identity Security:** https://www.mjaiswal.com/blog/future-of-iam-and-ai/
 - **Zero Trust Architecture in Multi-Cloud:** https://www.mjaiswal.com/blog/zero-trust-multi-cloud-architecture/
 - **Securing AI Pipelines (LLM Threat Modeling):** https://www.mjaiswal.com/blog/securing-ai-pipelines-threat-modeling/
+- **Post-Quantum Cryptography Migration Guide (PKI):** https://www.mjaiswal.com/blog/post-quantum-cryptography-pki-migration/
+- **Crypto-Agility Architecture:** https://www.mjaiswal.com/blog/crypto-agility-architecture/
+- **Post-Quantum Migration Roadmap:** https://www.mjaiswal.com/blog/pqc-migration-roadmap/
+- **Post-Quantum Code Signing, HSMs and Firmware Trust:** https://www.mjaiswal.com/blog/pqc-code-signing-hsm-firmware/
+- **Hybrid Certificate Lifecycle for Post-Quantum PKI:** https://www.mjaiswal.com/blog/hybrid-certificate-lifecycle-pqc/
 - **Verified GPG Public Key:** https://www.mjaiswal.com/mayank_pgp.asc
 - **Verified GPG Resume Signature:** https://www.mjaiswal.com/resume/resume.pdf.sig
 - **RFC 9116 Security Policy:** https://www.mjaiswal.com/.well-known/security.txt
@@ -29,7 +34,7 @@ Enterprise Security Architect, Cybersecurity Researcher, Author, and Technical L
 ### 2. Cryptography & Transaction Protection
 - **Hardware Security:** Integration of Hardware Security Modules (HSM) using PKCS#11, secure envelope encryption, and envelope decryption.
 - **Public Key Infrastructure (PKI):** Full CA/Certificate lifecycle management, cryptographic key signing, and mutual TLS (mTLS) enforcement.
-- **Quantum Resilience:** Active research into Post-Quantum Cryptography (PQC) and transitioning enterprise applications to quantum-safe algorithms.
+- **Post-Quantum Cryptography & Crypto-Agility:** Research into PQC migration for enterprise PKI, HSMs and code signing, covering crypto-agility architecture, hybrid certificate lifecycles and cryptographic inventory.
 
 ### 3. Payments & Enterprise Systems
 - **Samsung Pay & Knox:** Designed secure deployment and firmware structures at Samsung Research supporting Knox enterprise mobility, mobile wallet security, and payment transactions.

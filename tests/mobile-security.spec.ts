@@ -12,12 +12,12 @@ test.describe('Mobile Security section', () => {
     await expect(section.locator('ol > li')).toHaveCount(5);
   });
 
-  test('section sits between Research and the Security Simulator', async ({ page }) => {
+  test('section sits between PQC and the Security Simulator', async ({ page }) => {
     await goto(page, '/');
     const ids = await page.locator('main section[id]').evaluateAll((els) => els.map((el) => el.id));
     const i = ids.indexOf('mobile-security');
     expect(i, 'mobile-security must be on the homepage').toBeGreaterThan(-1);
-    expect(ids[i - 1]).toBe('research');
+    expect(ids[i - 1]).toBe('pqc');
     expect(ids[i + 1]).toBe('simulator');
   });
 
